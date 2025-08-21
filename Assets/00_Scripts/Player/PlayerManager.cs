@@ -74,19 +74,11 @@ public class PlayerManager : Entity
             }
         }
         
-        if ( _currentState == PlayerState.Move)
+        if ( _currentState != PlayerState.Idle)
         {
-            RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, -_player.transform.up, 1.2f);
-            foreach (var hit in hits)
-            {
-                if (hit.transform.CompareTag("ground"))
-                {
-                    _isWallSticking = false;
-                    return;
-                }
-            }
+            RaycastHit2D[] hits;
             
-            hits = Physics2D.RaycastAll(transform.position, _player.transform.right, 0.8f);
+            hits = Physics2D.RaycastAll(transform.position + Vector3.down * 0.5f, _player.transform.right, 0.8f);
             foreach (var hit in hits)
             {
                 if (hit.transform.CompareTag("ground"))
@@ -95,11 +87,9 @@ public class PlayerManager : Entity
                     return;
                 }
             }
-
-            _isWallSticking = false;
-            
         }
         
+        _isWallSticking = false;
     }
 
     private void randing()
@@ -154,7 +144,6 @@ public class PlayerManager : Entity
         if (_currentState == PlayerState.Attack) return;
         if (_isWallSticking)
         {
-            _player.velocity = new Vector2(0, _player.velocity.y);
             return;
         }
         

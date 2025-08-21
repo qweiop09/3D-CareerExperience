@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class PlayerInputHandler : Singleton<PlayerInputHandler>
 {
-
     public event Action OnIdleEvent;
     public event Action<int> OnMoveEvent;
     public event Action OnJumpEvent;
@@ -13,9 +12,11 @@ public class PlayerInputHandler : Singleton<PlayerInputHandler>
     
     private void Update()
     {
+        
         // 공격 입력 인식
         if (Input.GetMouseButtonDown(0))
         {
+            OnAttackEvent.Invoke();
             
             return;
         }
@@ -23,6 +24,7 @@ public class PlayerInputHandler : Singleton<PlayerInputHandler>
         // 점프 입력 인식
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            OnJumpEvent.Invoke();
             
             return;
         }
@@ -30,12 +32,13 @@ public class PlayerInputHandler : Singleton<PlayerInputHandler>
         // 측면 이동 입력 인식
         if (Input.GetKey(KeyCode.A)|| Input.GetKey(KeyCode.D))
         {
+            OnMoveEvent.Invoke(Input.GetKey(KeyCode.A)? -1 : 1);
             
             return;
         }
         
-        // 아무것도 상태도 아니게 되면 대기상태로 전환
-        
+        // 아무 상태도 아니게 되면 대기상태로 전환
+        OnIdleEvent?.Invoke();
         
         
     }
